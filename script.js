@@ -1,6 +1,3 @@
-/* =========================================
-   ДАННЫЕ РЕСТОРАНОВ
-   ========================================= */
 const restaurants = {
     pizzeria: {
         name: 'Итальянская пиццерия',
@@ -43,15 +40,9 @@ const restaurants = {
     }
 };
 
-/* =========================================
-   СОСТОЯНИЕ
-   ========================================= */
 const cart = [];
 let currentProduct = null;
 
-/* =========================================
-   DOM
-   ========================================= */
 const menuBtn = document.getElementById('menuBtn');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
@@ -92,15 +83,11 @@ const storyBtn = document.getElementById('storyBtn');
 const storyModal = document.getElementById('storyModal');
 const closeStory = document.getElementById('closeStory');
 
-// Форма оформления
 const cityInput = document.getElementById('cityInput');
 const addressInput = document.getElementById('addressInput');
 const phoneInput = document.getElementById('phoneInput');
 const commentInput = document.getElementById('commentInput');
 
-/* =========================================
-   БУРГЕР-МЕНЮ
-   ========================================= */
 function openSidebar() {
     sidebar.classList.add('show');
     overlay.classList.add('show');
@@ -115,9 +102,6 @@ menuBtn.addEventListener('click', openSidebar);
 closeSide.addEventListener('click', closeSidebar);
 overlay.addEventListener('click', closeSidebar);
 
-/* =========================================
-   СКРОЛЛ
-   ========================================= */
 document.querySelectorAll('[data-scroll]').forEach(link => {
     link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -136,9 +120,6 @@ document.querySelectorAll('[data-scroll]').forEach(link => {
     });
 });
 
-/* =========================================
-   ФИЛЬТРЫ
-   ========================================= */
 function applyFilter(filter) {
     filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
     document.querySelectorAll('.restaurant-card').forEach(card => {
@@ -163,9 +144,6 @@ document.querySelectorAll('[data-filter-nav]').forEach(link => {
     });
 });
 
-/* =========================================
-   НАВИГАЦИЯ ИЗ ШАПКИ
-   ========================================= */
 document.querySelectorAll('[data-open-nav]').forEach(link => {
     link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -173,18 +151,12 @@ document.querySelectorAll('[data-open-nav]').forEach(link => {
     });
 });
 
-/* =========================================
-   ПОКАЗ СПИСКА РЕСТОРАНОВ
-   ========================================= */
 function showRestaurantsList() {
     restaurantsList.style.display = '';
     restaurantMenu.classList.remove('show');
     redBanner.style.display = '';
 }
 
-/* =========================================
-   ОТКРЫТИЕ МЕНЮ РЕСТОРАНА
-   ========================================= */
 function openRestaurant(restId) {
     const rest = restaurants[restId];
     if (!rest) return;
@@ -233,9 +205,6 @@ function openRestaurant(restId) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* =========================================
-   МОДАЛКА БЛЮДА
-   ========================================= */
 function openDishModal(restId, dishIndex) {
     const rest = restaurants[restId];
     const dish = rest.dishes[dishIndex];
@@ -271,9 +240,6 @@ pmAddBtn.addEventListener('click', () => {
     }, 700);
 });
 
-/* =========================================
-   КОРЗИНА
-   ========================================= */
 function addToCart(restId, dishIndex) {
     const rest = restaurants[restId];
     const dish = rest.dishes[dishIndex];
@@ -346,16 +312,12 @@ cartModal.addEventListener('click', (e) => {
     }
 });
 
-/* =========================================
-   ЗАКАЗ (С ПРОВЕРКОЙ ФОРМЫ)
-   ========================================= */
 orderBtn.addEventListener('click', () => {
     if (cart.length === 0) {
         alert('Корзина пуста! Добавьте товары.');
         return;
     }
 
-    // Валидация формы
     const city = cityInput.value.trim();
     const address = addressInput.value.trim();
     const phone = phoneInput.value.trim();
@@ -372,13 +334,11 @@ orderBtn.addEventListener('click', () => {
     }
 
     if (hasError) {
-        // Прокрутить к первому ошибочному полю
         const firstErr = document.querySelector('.form-group input.error');
         if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
     }
 
-    // Формируем заказ
     const totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
     const orderNum = Math.floor(Math.random() * 9000) + 1000;
     const itemsList = cart.map(i => `${i.name} × ${i.qty}`).join(', ');
@@ -401,7 +361,6 @@ orderBtn.addEventListener('click', () => {
     successModal.classList.add('show');
     document.body.style.overflow = 'hidden';
 
-    // Очистка
     cart.length = 0;
     updateCart();
     cityInput.value = '';
@@ -417,9 +376,6 @@ successModal.addEventListener('click', (e) => {
     }
 });
 
-/* =========================================
-   КАРТОЧКИ РЕСТОРАНОВ
-   ========================================= */
 document.querySelectorAll('[data-open]').forEach(btn => {
     btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -437,9 +393,6 @@ backBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-/* =========================================
-   ИСТОРИЯ
-   ========================================= */
 storyBtn.addEventListener('click', () => {
     storyModal.classList.add('show');
     document.body.style.overflow = 'hidden';
@@ -453,7 +406,4 @@ storyModal.addEventListener('click', (e) => {
     if (e.target === storyModal) closeStoryModal();
 });
 
-/* =========================================
-   ИНИЦИАЛИЗАЦИЯ
-   ========================================= */
 updateCart();
