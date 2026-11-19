@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#E11D24">
+    <title>ВКУСНО — Доставка еды из ресторанов</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="header">
+    <div class="header-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo">ВКУСНО</div>
+    </div>
+    <div class="header-right">
+        <nav class="top-nav">
+            <a href="#" data-scroll="top">Главная</a>
+            <a href="#" data-open-nav="pizzeria">Пиццерия</a>
+            <a href="#" data-open-nav="sushi">Суши</a>
+            <a href="#" data-open-nav="burger">Бургеры</a>
+        </nav>
+        <button class="cart-btn" id="cartBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<!-- БОКОВОЕ МЕНЮ -->
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+        <div class="logo">ВКУСНО</div>
+        <button class="close-side" id="closeSide">&times;</button>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-scroll="top">Главная</a>
+        <a href="#" class="nav-item" data-filter-nav="all">Все рестораны</a>
+        <a href="#" class="nav-item" data-filter-nav="pizza">Пицца</a>
+        <a href="#" class="nav-item" data-filter-nav="sushi">Суши</a>
+        <a href="#" class="nav-item" data-filter-nav="burger">Бургеры</a>
+    </nav>
+    <div class="sidebar-foot">
+        <p>+7 (999) 123-45-67</p>
+        <p>Ежедневно с 10:00 до 23:00</p>
+        <div class="socials">
+            <span>TG</span> <span>VK</span> <span>IG</span>
+        </div>
+    </div>
+</aside>
+
+<main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                ДОСТАВКА ЕДЫ<br>
+                <span class="accent">ИЗ ЛУЧШИХ</span><br>
+                РЕСТОРАНОВ
+            </h1>
+            <p class="hero-subtitle">быстро и с заботой</p>
+            <p class="hero-desc">ВКУСНО — это сервис доставки. Мы не готовим, а привозим ваши любимые блюда из ресторанов-партнёров. Свежие, горячие и точно в срок.</p>
+            <button class="main-action-btn" data-scroll="restaurants">ЗАКАЗАТЬ СЕЙЧАС ♥</button>
+        </div>
+        <div class="hero-image">
+            <div class="sticker">Привезём<br>за 45<br>минут!</div>
+            <div class="hero-big-emoji">🛵</div>
+            <div class="hero-illustration">🍔</div>
+        </div>
+    </section>
+
+    <!-- ЧЁРНЫЙ БАННЕР -->
+    <section class="black-banner">
+        <div class="banner-inner">
+            <div class="banner-left">
+                <div class="banner-icon">🛵</div>
+                <div class="banner-box">📦</div>
+            </div>
+            <div class="banner-right">
+                <h2>МЫ ДОСТАВЛЯЕМ<br><span class="accent">ВКУСНО</span></h2>
+                <p>Сотрудничаем с лучшими ресторанами города. Выбирайте блюда, а мы позаботимся о том, чтобы они приехали горячими.</p>
+                <button class="main-action-btn" data-scroll="restaurants">ВЫБРАТЬ РЕСТОРАН ♥</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФИЛЬТРЫ -->
+    <section class="filters-section">
+        <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="pizza">🍕 Пицца</button>
+            <button class="filter-btn" data-filter="sushi">🍣 Суши</button>
+            <button class="filter-btn" data-filter="burger">🍔 Бургеры</button>
+        </div>
+    </section>
+
+    <!-- СПИСОК РЕСТОРАНОВ -->
+    <section class="restaurants-section" id="restaurants">
+        <h2 class="section-title">РЕСТОРАНЫ-ПАРТНЁРЫ <span class="divider"></span></h2>
+
+        <div class="restaurants-list" id="restaurantsList">
+
+            <!-- Ресторан 1 -->
+            <div class="restaurant-card" data-category="pizza" data-rest-id="pizzeria">
+                <div class="rest-cover" style="background: linear-gradient(135deg, #ff6b35, #f7c948);">
+                    <span class="rest-cover-emoji">🍕</span>
+                    <span class="rest-badge">Хит</span>
+                </div>
+                <div class="rest-info">
+                    <h3 class="rest-title">Итальянская пиццерия</h3>
+                    <div class="rest-meta">
+                        <span class="rating">⭐ 4.8</span>
+                        <span class="dot">•</span>
+                        <span>🍕 Пицца</span>
+                        <span class="dot">•</span>
+                        <span>⏱ 30–40 мин</span>
+                    </div>
+                    <p class="rest-desc">Классическая неаполитанская пицца на тонком тесте, свежая паста и домашние соусы.</p>
+                    <div class="rest-footer">
+                        <span class="min-order">Мин. заказ: 400 ₽</span>
+                        <button class="open-rest-btn" data-open="pizzeria">Открыть меню →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ресторан 2 -->
+            <div class="restaurant-card" data-category="sushi" data-rest-id="sushi">
+                <div class="rest-cover" style="background: linear-gradient(135deg, #1a936f, #88d498);">
+                    <span class="rest-cover-emoji">🍣</span>
+                    <span class="rest-badge">Новинка</span>
+                </div>
+                <div class="rest-info">
+                    <h3 class="rest-title">Суши-бар «Токио»</h3>
+                    <div class="rest-meta">
+                        <span class="rating">⭐ 4.9</span>
+                        <span class="dot">•</span>
+                        <span>🍣 Суши</span>
+                        <span class="dot">•</span>
+                        <span>⏱ 40–50 мин</span>
+                    </div>
+                    <p class="rest-desc">Свежайшие роллы и суши от шеф-повара. Традиционные японские рецепты.</p>
+                    <div class="rest-footer">
+                        <span class="min-order">Мин. заказ: 600 ₽</span>
+                        <button class="open-rest-btn" data-open="sushi">Открыть меню →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ресторан 3 -->
+            <div class="restaurant-card" data-category="burger" data-rest-id="burger">
+                <div class="rest-cover" style="background: linear-gradient(135deg, #c1121f, #ff7b00);">
+                    <span class="rest-cover-emoji">🍔</span>
+                    <span class="rest-badge">Топ</span>
+                </div>
+                <div class="rest-info">
+                    <h3 class="rest-title">Бургерная «Мясо»</h3>
+                    <div class="rest-meta">
+                        <span class="rating">⭐ 4.7</span>
+                        <span class="dot">•</span>
+                        <span>🍔 Бургеры</span>
+                        <span class="dot">•</span>
+                        <span>⏱ 25–35 мин</span>
+                    </div>
+                    <p class="rest-desc">Сочные бургеры из мраморной говядины, хрустящий картофель и фирменные соусы.</p>
+                    <div class="rest-footer">
+                        <span class="min-order">Мин. заказ: 300 ₽</span>
+                        <button class="open-rest-btn" data-open="burger">Открыть меню →</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- МЕНЮ РЕСТОРАНА -->
+    <section class="restaurant-menu" id="restaurantMenu">
+        <button class="back-btn" id="backBtn">← Назад к ресторанам</button>
+        <div class="rest-menu-header">
+            <div class="rest-menu-cover" id="restMenuCover">🍕</div>
+            <div class="rest-menu-info">
+                <h2 id="restMenuTitle">Название ресторана</h2>
+                <div class="rest-meta" id="restMenuMeta"></div>
+            </div>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- КРАСНЫЙ БАННЕР -->
+    <section class="red-banner" id="redBanner">
+        <div class="red-banner-content">
+            <h2>ДОСТАВКА<br><span class="accent">ЗА 45 МИНУТ</span> ♥</h2>
+            <p>Если опоздаем — вернём деньги за доставку. Мы ценим ваше время.</p>
+        </div>
+        <div class="red-banner-images">
+            <div class="img-circle">🛵</div>
+            <div class="img-circle dark">📦</div>
+        </div>
+    </section>
+
+    <!-- О НАС -->
+    <section class="about-section">
+        <div class="about-text">
+            <h2>МЫ — СЕРВИС<br><span class="accent">ДОСТАВКИ</span></h2>
+            <p>ВКУСНО не готовит еду. Мы сотрудничаем с проверенными ресторанами и доставляем их блюда прямо к вашей двери — быстро, бережно и с заботой.</p>
+            <button class="main-action-btn dark-btn" id="storyBtn">НАША ИСТОРИЯ ♥</button>
+        </div>
+        <div class="about-image">
+            <div class="box-illustration">
+                <div class="box-logo">ВКУСНО</div>
+                <div class="box-items">🛵 📦 🍔</div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-wrap">
+        <span>ВКУСНО</span> <span>♥</span> <span>ВКУСНО</span> <span>♥</span> <span>ВКУСНО</span> <span>♥</span> <span>ВКУСНО</span>
+    </div>
+</footer>
+
+<!-- МОДАЛКА ТОВАРА -->
+<div class="product-modal" id="productModal">
+    <div class="product-modal-content">
+        <button class="close-btn" id="closeProduct">&times;</button>
+        <div class="pm-emoji" id="pmEmoji">🍕</div>
+        <h2 id="pmName">Название</h2>
+        <p class="pm-rest" id="pmRest">Ресторан</p>
+        <p class="pm-desc" id="pmDesc">Описание</p>
+        <div class="pm-footer">
+            <span class="price" id="pmPrice">0 ₽</span>
+            <button class="main-action-btn" id="pmAddBtn">В КОРЗИНУ</button>
+        </div>
+    </div>
+</div>
+
+<!-- КОРЗИНА -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+        <div class="cart-header">
+            <h2>Ваша корзина</h2>
+            <button class="close-btn" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty">Корзина пуста</p>
+        </div>
+
+        <!-- ФОРМА ОФОРМЛЕНИЯ -->
+        <div class="checkout-form" id="checkoutForm">
+            <h3>Данные для доставки</h3>
+            <div class="form-group">
+                <label for="cityInput">Город</label>
+                <input type="text" id="cityInput" placeholder="Например, Москва" autocomplete="address-level2">
+            </div>
+            <div class="form-group">
+                <label for="addressInput">Адрес доставки</label>
+                <input type="text" id="addressInput" placeholder="Улица, дом, квартира" autocomplete="street-address">
+            </div>
+            <div class="form-group">
+                <label for="phoneInput">Телефон</label>
+                <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" autocomplete="tel">
+            </div>
+            <div class="form-group">
+                <label for="commentInput">Комментарий курьеру</label>
+                <textarea id="commentInput" rows="2" placeholder="Код подъезда, этаж, пожелания..."></textarea>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <p class="total">Итого: <b id="cartTotal">0 ₽</b></p>
+            <button class="main-action-btn" id="orderBtn">ОФОРМИТЬ ЗАКАЗ</button>
+        </div>
+    </div>
+</div>
+
+<!-- УСПЕХ -->
+<div class="success-modal" id="successModal">
+    <div class="success-content">
+        <div class="checkmark">✅</div>
+        <h2>Заказ оформлен!</h2>
+        <p id="orderDetails"></p>
+        <button class="main-action-btn" onclick="document.getElementById('successModal').classList.remove('show'); document.body.style.overflow='';">ОТЛИЧНО!</button>
+    </div>
+</div>
+
+<!-- ИСТОРИЯ -->
+<div class="story-modal" id="storyModal">
+    <div class="story-content">
+        <button class="close-btn" id="closeStory">&times;</button>
+        <div class="story-header">
+            <h2>НАША ИСТОРИЯ</h2>
+            <p class="story-subtitle">Как всё начиналось</p>
+        </div>
+        <div class="story-body">
+            <div class="story-block">
+                <div class="story-year">2019</div>
+                <div class="story-text">
+                    <h3>Идея</h3>
+                    <p>Два друга — курьер и программист — заметили, что заказать еду из любимого ресторана сложно: у каждого свой сайт, свои условия. Так родилась идея единого сервиса доставки.</p>
+                </div>
+            </div>
+            <div class="story-block">
+                <div class="story-year">2021</div>
+                <div class="story-text">
+                    <h3>Первые партнёры</h3>
+                    <p>Мы подключили первую пиццерию. Затем — суши-бар и бургерную. Сегодня мы работаем с лучшими ресторанами города, чтобы вы могли заказать всё в одном месте.</p>
+                </div>
+            </div>
+            <div class="story-block">
+                <div class="story-year">2023</div>
+                <div class="story-text">
+                    <h3>Своя логистика</h3>
+                    <p>Мы запустили собственную службу доставки. Теперь наши курьеры привозят заказы за 45 минут — горячими и в идеальном состоянии.</p>
+                </div>
+            </div>
+            <div class="story-block">
+                <div class="story-year">Сегодня</div>
+                <div class="story-text">
+                    <h3>ВКУСНО — это доставка</h3>
+                    <p>Мы не готовим еду. Мы доставляем её из ресторанов-партнёров. Наша задача — сделать так, чтобы вы получили любимое блюдо быстро и с удовольствием.</p>
+                </div>
+            </div>
+        </div>
+        <div class="story-footer">
+            <div class="story-heart">♥</div>
+            <p>ДОСТАВЛЯЕМ С ЛЮБОВЬЮ</p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
