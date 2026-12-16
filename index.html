@@ -2,9 +2,14 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="ВКУСНО — сервис доставки еды из лучших ресторанов города: пицца, суши, бургеры. Привезём за 45 минут.">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%B5%3C/text%3E%3C/svg%3E">
     <meta name="theme-color" content="#E11D24">
     <title>ВКУСНО — Доставка еды из ресторанов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 </head>
@@ -234,6 +239,7 @@
             <h2>Ваша корзина</h2>
             <button class="close-btn" id="closeCart">&times;</button>
         </div>
+        <div class="cart-body">
         <div class="cart-items" id="cartItems">
             <p class="empty">Корзина пуста</p>
         </div>
@@ -256,6 +262,7 @@
                 <label for="commentInput">Комментарий курьеру</label>
                 <textarea id="commentInput" rows="2" placeholder="Код подъезда, этаж, пожелания..."></textarea>
             </div>
+        </div>
         </div>
 
         <div class="cart-footer">
